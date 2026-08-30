@@ -1,0 +1,28 @@
+{
+  "name": "HVAC Engineering Selection Platform",
+  "version": "2.2.0",
+  "owner_display": "ENG. M. HEGAZY",
+  "linkedin": "https://www.linkedin.com/in/mahmoud-hegazy-847867259/",
+  "modules": {
+    "selection_engine": "engine/selection-engine.js",
+    "catalog_database": "data/catalogs.json",
+    "legacy_style40_catalog": "data/catalog.json",
+    "schema": "data/schema.json",
+    "ui": "index.html"
+  },
+  "project_rules": {
+    "inch_to_mm": 25,
+    "sheet_clearance_mm": 50,
+    "airflow_shortfall_cfm": 50,
+    "vk_tolerance_fpm": 50,
+    "max_vk_fpm": 900,
+    "preferred_vk_fpm": 800,
+    "max_nc": 25,
+    "airflow_tolerance_cfm": 50
+  },
+  "catalogs": [
+    "Square Diffuser",
+    "Round Ceiling — Supply",
+    "Linear Slot Diffuser"
+  ]
+}

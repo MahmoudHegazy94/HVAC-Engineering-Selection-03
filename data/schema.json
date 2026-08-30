@@ -1,0 +1,35 @@
+{
+  "manufacturer": {
+    "id": "",
+    "name": ""
+  },
+  "product_family": {
+    "id": "",
+    "name": ""
+  },
+  "product": {
+    "id": "",
+    "model": "",
+    "type": "",
+    "source": ""
+  },
+  "performance_point": {
+    "listed_size": "",
+    "physical_neck_in": 0,
+    "physical_neck_mm": 0,
+    "cfm": 0,
+    "vk_fpm": 0,
+    "nc_upper": 0,
+    "ak_ft2": 0,
+    "total_pressure_in_h2o": 0,
+    "throw_x_ft": "",
+    "throw_y_ft": "",
+    "source_page": 0
+  },
+  "application_rule": {
+    "id": "",
+    "name": "",
+    "max_nc": 0,
+    "max_vk": 0
+  }
+}

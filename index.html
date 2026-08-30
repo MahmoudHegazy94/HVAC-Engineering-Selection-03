@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HVAC Engineering Selection Platform</title>
+<style>
+:root{--bg:#08111f;--panel:#101c2e;--panel2:#16253b;--line:#2b3c55;--text:#eef4fb;--muted:#9eacc0;--accent:#6fb1ff;--good:#45d38b;--bad:#ff7474}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}.wrap{max-width:1160px;margin:auto;padding:30px 20px 60px}
+.brand{display:inline-block;text-decoration:none;color:var(--accent);font-size:19px;font-weight:950;letter-spacing:1px;margin-bottom:7px}.brand:hover{text-decoration:underline}h1{margin:0;font-size:32px}.sub{color:var(--muted);margin-top:5px}
+.tabs{display:flex;gap:8px;margin:25px 0}.tab{border:1px solid var(--line);padding:10px 15px;border-radius:9px;color:var(--muted);cursor:pointer;background:transparent}.tab.active{color:var(--text);background:var(--panel2)}
+.view{display:none}.view.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}.catalog-layout{display:grid;grid-template-columns:1fr 340px;gap:18px}.section-title{font-size:20px;font-weight:900;margin-bottom:5px}.section-sub{color:var(--muted);line-height:1.5;margin-bottom:18px}
+.catalog-list{display:grid;gap:10px}.catalog-option{border:1px solid var(--line);background:#0d192b;border-radius:12px;padding:15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.catalog-option:hover{border-color:#4d76a8}.catalog-option.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:#12233b}.catalog-name{font-weight:900}.catalog-meta{font-size:13px;color:var(--muted);margin-top:4px}.pill{font-size:11px;padding:5px 8px;border-radius:99px;background:#162b47;color:#bcd8ff}.catalog-side{position:sticky;top:15px;height:max-content}.selected-box{border:1px solid #287b55;background:#0d291e;border-radius:12px;padding:17px}.selected-box .tag{color:var(--good);font-weight:900}.selected-box h2{margin:5px 0;font-size:24px}.selected-box p{margin:5px 0;color:#cbd7e7}.catalog-facts{margin-top:13px;display:grid;gap:8px}.fact{background:var(--panel2);border:1px solid var(--line);padding:10px;border-radius:9px}.fact b{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:var(--accent);font-weight:900;color:#06101b;font-size:15px;cursor:pointer;margin-top:14px}.muted-button{background:#24354e;color:#d9e6f5}.grid{display:grid;grid-template-columns:360px 1fr;gap:18px}.field{margin-bottom:17px}label{display:block;font-weight:800;margin-bottom:7px}input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #354760;background:#0b1627;color:var(--text);font-size:15px;line-height:1.45}.radios{display:flex;gap:8px}.radio{flex:1;border:1px solid #354760;padding:10px;border-radius:9px}.radio input{width:auto}.hidden{display:none}.hero{border:1px solid #287b55;background:#0d291e;border-radius:12px;padding:17px}.tag{color:var(--good);font-weight:900}.size{font-size:28px;font-weight:950;margin-top:3px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.metric{background:var(--panel2);border:1px solid var(--line);padding:11px;border-radius:9px}.k{font-size:11px;color:var(--muted)}.v{font-size:18px;font-weight:900;margin-top:4px}.check{padding:5px 0}.ok{color:var(--good)}.bad{color:var(--bad)}.note{margin-top:13px;padding:12px;background:#0d192b;border:1px solid var(--line);border-radius:9px;color:#cbd7e7;font-size:13px;line-height:1.5}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}.badge{padding:3px 7px;border-radius:99px;font-weight:900}.pass{color:var(--good);background:#123525}.reject{color:var(--bad);background:#3a1717}.empty{padding:30px;text-align:center;color:var(--muted)}
+@media(max-width:820px){.catalog-layout,.grid{grid-template-columns:1fr}.catalog-side{position:static}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><div class="wrap">
+<a class="brand" href="https://www.linkedin.com/in/mahmoud-hegazy-847867259/" target="_blank" rel="noopener">ENG. M. HEGAZY ↗</a>
+<h1>HVAC Engineering Selection Platform</h1><div class="sub" id="subtitle">V2 · Catalog-driven engineering selection</div>
+<div class="tabs"><div class="tab active" data-view="catalogs">① Catalogs</div><div class="tab" data-view="engine">② Selection Engine</div><div class="tab" data-view="products">③ Products · Coming next</div></div>
+
+<section class="view active" id="catalogs">
+<div class="catalog-layout"><div class="card"><div class="section-title">Select Air Outlet Type</div><div class="section-sub">Choose the catalog / air outlet type you want to work with. Select it here once; the Selection Engine will use this catalog automatically. The selected catalog controls the application list, performance database and product-specific selection rules.</div><div class="catalog-list" id="catalogList"></div></div>
+<div class="catalog-side"><div class="selected-box"><div class="tag">SELECTED CATALOG — ONE SELECTION ONLY</div><h2 id="selectedName">—</h2><p id="selectedType">—</p><p id="selectedStatus">Database and rules loaded</p></div><div class="catalog-facts"><div class="fact"><b>Manufacturer</b><span id="selectedManufacturer">—</span></div><div class="fact"><b>Performance Points</b><span id="selectedPoints">—</span></div><div class="fact"><b>Applications</b><span id="selectedApps">—</span></div></div><button id="useCatalog">Use This Catalog → Selection Engine</button></div></div>
+</section>
+
+<section class="view" id="engine"><div class="grid"><section class="card">
+<div id="genericForm">
+<div class="field"><label>Airflow (CFM)</label><input id="cfm" type="number" value="500" min="1"></div>
+<div class="field"><label>Selection Method / General Criterion</label><select id="selectionMode"><option value="application">Use Application Selection</option><option value="rule1">Rule 1 — Maximum Vk 850 FPM / NC 25 or less</option><option value="rule2">Rule 2 — Vk 850–2000 FPM / NC 25–45</option></select><div class="note">Choose ONE method only. When Rule 1 or Rule 2 is selected, the Application field is not used.</div></div>
+<div class="field" id="applicationField"><label>Application</label><select id="app"></select></div>
+<div class="field"><label>Known sheet width?</label><div class="radios"><label class="radio"><input type="radio" name="sheet" value="no" checked> No</label><label class="radio"><input type="radio" name="sheet" value="yes"> Yes</label></div>
+<div id="sheetBox" class="hidden"><input id="sheet" type="number" value="600" min="51"><div class="note">Project rule: allowable physical neck = sheet width − 50 mm. 1 inch = 25 mm.</div></div></div>
+<button id="go">Find Best Selection</button>
+<div class="note"><b>Hard constraints</b><br>Airflow tolerance is ±50 CFM for all catalogs. Select exactly one method: Application, Rule 1 (Vk ≤ 850 FPM and NC ≤ 25), or Rule 2 (Vk 850–2000 FPM and NC 25–45). Optional physical-neck limit applies when sheet width is known.<br><br><b>Ranking</b><br>Smallest valid catalog size → exact/above CFM → closest CFM → lower Vk → lower NC.</div>
+</div>
+
+<div id="linearForm" class="hidden">
+<div class="field"><label>Airflow</label><input id="linearAirflow" type="number" value="600" min="0.01" step="0.01"></div>
+<div class="field"><label>Airflow Unit</label><div class="radios"><label class="radio"><input type="radio" name="linearUnit" value="CFM" checked> CFM</label><label class="radio"><input type="radio" name="linearUnit" value="L/s"> L/s</label></div></div>
+<div class="field"><label>Selection Method / General Criterion</label><select id="linearMode"><option value="application">Use Application Selection</option><option value="rule1">Rule 1 — Maximum Vk 850 FPM / NC 25 or less</option><option value="rule2">Rule 2 — Vk 850–2000 FPM / NC 25–45</option></select><div class="note">Choose ONE method only. When Rule 1 or Rule 2 is selected, the Application field is not used.</div></div>
+<div class="field" id="linearApplicationField"><label>Application / Design Criterion</label><select id="linearApp"></select></div>
+<div class="field"><label>Available Length (mm)</label><input id="linearLength" type="number" value="1800" min="1" step="1"></div>
+<button id="linearGo">Find Best Linear Slot Selection</button>
+<div class="note"><b>Linear Slot Selection Rules</b><br>
+CFM/ft = Total CFM ÷ Available Length (ft).<br>
+Airflow tolerance: ±50 CFM around the required total airflow (applied before converting to CFM/ft).<br>
+WID priority: 3/4" → 1". Slot priority: 1 → 2 → 3 → 4. Maximum 4 slots.<br>
+NC and Vk are controlled by the selected method above.<br>
+Vk is taken directly from the manufacturer table; no unsupported Vk↔NC equation is used.<br>
+Single-unit length limit: 2800 mm; longer runs are multiple units for butt joining.
+</div>
+</div>
+</section><section class="card" id="result"></section></div></section>
+<section class="view" id="products"><div class="card empty">Products module is reserved for the next platform phase.</div></section>
+</div>
+<script type="module">
+import { selectBest, selectLinearSlot } from './engine/selection-engine.js';
+const DB = await fetch('./data/catalogs.json').then(r=>r.json());
+const RULES = DB.project_rules;
+let selectedId = DB.catalogs[0]?.id;
+const app = document.querySelector('#app');
+const selectionMode=document.querySelector('#selectionMode'), linearMode=document.querySelector('#linearMode');
+const APP_AR={
+  'Broadcasting studios':'استوديوهات البث الإذاعي والتلفزيوني','Residences':'المساكن','Apartments':'الشقق السكنية','Churches':'الكنائس','Hotel bedroom':'غرف الفنادق','Legitimate theatres':'المسارح','Private offices, acoustically treated':'المكاتب الخاصة المعالجة صوتيًا','Motion theatres':'دور السينما','Private office, not treated':'المكتب الخاص غير المعالج صوتيًا','General offices':'المكاتب العامة','Stores, upper floors':'المتاجر – الأدوار العلوية','Stores, main floors':'المتاجر – الأدوار الرئيسية','Industrial building':'المباني الصناعية'
+};
+function catalog(){return DB.catalogs.find(c=>c.id===selectedId)}
+function displayApp(a){return `${a.name}${a.name_ar?' — '+a.name_ar:(APP_AR[a.name]?' — '+APP_AR[a.name]:'')}`}
+function populateCatalogs(){
+ const list=document.querySelector('#catalogList'); list.innerHTML='';
+ DB.catalogs.forEach(c=>{const d=document.createElement('div');d.className='catalog-option'+(c.id===selectedId?' selected':'');d.innerHTML=`<div><div class="catalog-name">${c.model}</div><div class="catalog-meta">${c.type} · ${c.performance.length} performance points</div></div><span class="pill">${c.product_family}</span>`;d.onclick=()=>{selectedId=c.id;updateModeFields();populateCatalogs();populateEngine();};list.appendChild(d);});
+ const c=catalog(); document.querySelector('#selectedName').textContent=c.model;document.querySelector('#selectedType').textContent=c.type;document.querySelector('#selectedManufacturer').textContent=c.manufacturer;document.querySelector('#selectedPoints').textContent=c.performance.length;document.querySelector('#selectedApps').textContent=c.applications.length;document.querySelector('#subtitle').textContent=`V2 · ${c.type}`;
+
+}
+function isLinearCatalog(c){return c?.id==='linear_slot_supply_zamzam'}
+function populateLinearApp(){
+ const c=catalog(), la=document.querySelector('#linearApp');
+ la.innerHTML='';
+ (c.applications||[]).forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=displayApp(a);la.appendChild(o)});
+}
+function updateModeFields(){
+ const genericRule=selectionMode?.value!=='application';
+ document.querySelector('#applicationField')?.classList.toggle('hidden',genericRule);
+ const linearRule=linearMode?.value!=='application';
+ document.querySelector('#linearApplicationField')?.classList.toggle('hidden',linearRule);
+}
+function populateEngine(){
+ const c=catalog();
+ document.querySelector('#genericForm').classList.toggle('hidden',isLinearCatalog(c));
+ document.querySelector('#linearForm').classList.toggle('hidden',!isLinearCatalog(c));
+ if(isLinearCatalog(c)){
+   populateLinearApp();
+   renderLinear();
+   return;
+ }
+ app.innerHTML='';
+ c.applications.forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=displayApp(a);app.appendChild(o)});
+ const preferred=c.applications.find(a=>a.id==='private_office_treated')||c.applications[0];
+ if(preferred) app.value=preferred.id;
+ render();
+}
+function target(sheet){return sheet==null?null:Number(sheet)-RULES.sheet_clearance_mm}
+function render(){
+ const c=catalog();
+ if(isLinearCatalog(c)){renderLinear();return}
+ const req=Number(document.querySelector('#cfm').value); const id=app.value; const known=document.querySelector('input[name=sheet]:checked').value==='yes'; const sheet=known?Number(document.querySelector('#sheet').value):null;
+ if(!(req>0)){document.querySelector('#result').innerHTML='<div class="empty">Enter a valid airflow.</div>';return}
+ const mode=selectionMode.value; const r=selectBest(c,req,id,sheet,RULES,mode);
+ if(!r.ok){document.querySelector('#result').innerHTML=`<h2>No Valid Selection</h2><div class="note">No ${c.model} performance point passes all hard constraints for this requirement.</div>${rows(r.evaluated)}`;return}
+ const p=r.selected;
+ const vkCheck=r.app.max_vk!=null?`<div class="check ok">✓ Vk ${p.vk_fpm} FPM ≤ ${r.app.max_vk} FPM</div>`:`<div class="check ok">✓ Vk ${p.vk_fpm} FPM</div>`;
+ const neckLabel=p.physical_neck_in!=null?`${p.physical_neck_in}" / ${p.physical_neck_mm} mm`:`${p.physical_neck_mm} mm`;
+ const throwText=p.throw_x_ft!=null?`Throw X: ${p.throw_x_ft} · Throw Y: ${p.throw_y_ft}`:(p.throw_ft!=null?`Throw: ${p.throw_ft}`:'Throw not published');
+ const ak=p.ak_ft2!=null?`Ak: ${p.ak_ft2} ft²`:(p.neck_area_ft2!=null?`Neck Area: ${p.neck_area_ft2} ft² · Area Factor: ${p.area_factor_ft2} ft²`:'');
+ document.querySelector('#result').innerHTML=`<div class="hero"><div class="tag">RECOMMENDED ${c.model.toUpperCase()}</div><div class="size">${c.model} · ${p.listed_size}${c.id.includes('round')?'"':''}</div><div>${c.type}</div></div>
+ <div class="metrics"><div class="metric"><div class="k">Required</div><div class="v">${req} CFM</div></div><div class="metric"><div class="k">Selected Point</div><div class="v">${p.cfm} CFM</div></div><div class="metric"><div class="k">Physical Neck</div><div class="v">${neckLabel}</div></div><div class="metric"><div class="k">Vk</div><div class="v">${p.vk_fpm} FPM</div></div><div class="metric"><div class="k">NC</div><div class="v">${p.nc_band}</div></div><div class="metric"><div class="k">Total Pressure</div><div class="v">${p.total_pressure_in_h2o} in H₂O</div></div></div>
+ <div class="check ok">✓ Airflow ${p.cfm} CFM — within ±${RULES.airflow_tolerance_cfm ?? 50} CFM of required ${req} CFM</div>${vkCheck}<div class="check ok">✓ Criterion: ${r.app.name || r.app.id} · NC ${p.nc_band} within ${r.app.min_nc!=null?`NC${r.app.min_nc}–`:``}NC${r.app.max_nc}</div>
+ ${r.targetNeckMm!=null?`<div class="check ok">✓ Physical neck ${p.physical_neck_mm} ≤ ${r.targetNeckMm} mm</div>`:`<div class="check ok">✓ No sheet-width constraint applied</div>`}
+ <div class="check">• ${throwText}</div>${ak?`<div class="check">• ${ak}</div>`:''}${p.velocity_pressure_in_h2o!=null?`<div class="check">• Velocity Pressure: ${p.velocity_pressure_in_h2o} in H₂O</div>`:''}
+ <div class="note"><b>Catalog reference:</b> ${c.source} · page ${p.source_page}</div><details><summary>Show evaluated points</summary>${rows(r.evaluated)}</details>`;
+}
+function renderLinear(){
+ const c=catalog();
+ if(!isLinearCatalog(c)) return;
+ const unit=document.querySelector('input[name=linearUnit]:checked').value;
+ try{
+   const r=selectLinearSlot(c,{
+     airflow:Number(document.querySelector('#linearAirflow').value),
+     airflowUnit:unit,
+     availableLengthMm:Number(document.querySelector('#linearLength').value),
+     mode:linearMode.value,
+     appId:document.querySelector('#linearApp').value
+   });
+   if(!r.ok){
+     document.querySelector('#result').innerHTML=`<h2>No Valid Selection</h2>
+     <div class="note"><b>Required loading:</b> ${r.requiredCfmPerFt.toFixed(1)} CFM/ft<br>
+     <b>Length:</b> ${r.lengthFt.toFixed(2)} ft<br>${r.reason}</div>${linearRows(r.evaluated)}`;
+     return;
+   }
+   const p=r.selected, delta=p.cfm_per_ft_delta;
+   const singleUnitNote=r.lengthFt*304.8<=2800
+     ? '✓ Length is within the 2800 mm single-unit maximum'
+     : '⚠ Available length exceeds 2800 mm; use multiple units for butt joining';
+   document.querySelector('#result').innerHTML=`<div class="hero"><div class="tag">RECOMMENDED LINEAR SLOT DIFFUSER</div>
+     <div class="size">${p.wid_in}" WID · ${p.slots} Slot${p.slots>1?'s':''}</div>
+     <div>Catalog design point: ${p.cfm_per_ft} CFM/ft</div></div>
+     <div class="metrics">
+       <div class="metric"><div class="k">Airflow</div><div class="v">${r.airflowCfm.toFixed(1)} CFM</div></div>
+       <div class="metric"><div class="k">Length</div><div class="v">${r.lengthFt.toFixed(2)} ft</div></div>
+       <div class="metric"><div class="k">Required</div><div class="v">${r.requiredCfmPerFt.toFixed(1)} CFM/ft</div></div>
+       <div class="metric"><div class="k">Catalog Point</div><div class="v">${p.cfm_per_ft} CFM/ft</div></div>
+       <div class="metric"><div class="k">Vk</div><div class="v">${p.vk_fpm} FPM</div></div>
+       <div class="metric"><div class="k">NC</div><div class="v">${p.nc_band}</div></div>
+     </div>
+     <div class="check ok">✓ WID priority: ${p.wid_in}" selected before lower-priority WID</div>
+     <div class="check ok">✓ Minimum valid slot count: ${p.slots}</div>
+     <div class="check ok">✓ Airflow tolerance: ±${r.airflowToleranceCfm ?? 50} CFM applied to total airflow before CFM/ft conversion</div>
+     <div class="check ok">✓ Criterion: ${r.criterion} · NC ${p.nc_band} within ${r.minNc!=null?`NC${r.minNc}–`:``}NC${r.ncMax}</div>
+     <div class="check ${p.vk_fpm<=r.preferredVk?'ok':'bad'}">${p.vk_fpm<=r.preferredVk?'✓':'⚠'} Vk ${p.vk_fpm} FPM — criterion ${r.minVk!=null?r.minVk+'–':'≤'}${r.maxVk} FPM; preferred ≤ ${r.preferredVk} FPM</div>
+     <div class="check">• Vk (catalog): ${p.vk_fpm} FPM</div>
+     <div class="check">• Min. pressure: ${p.min_pressure_in_h2o} in. H₂O</div>
+     <div class="check">• Ceiling throw: ${p.throw_ceiling_ft} ft</div>
+     <div class="check">• Sidewall throw: ${p.throw_sidewall_ft} ft</div>
+     <div class="check">• Sill throw: ${p.throw_sill_ft} ft</div>
+     <div class="check">• Minimum ceiling height: ${p.min_ceiling_18f_deltaT_ft} ft @ −18°F ΔT / ${p.min_ceiling_25f_deltaT_ft} ft @ −25°F ΔT</div>
+     <div class="check ${r.lengthFt*304.8<=2800?'ok':'bad'}">${singleUnitNote}</div>
+     <div class="note"><b>Catalog note:</b> manufacturer table lists up to 8 slots, but the project Selection Engine is intentionally limited to 4 slots.</div>
+     <details><summary>Show evaluated candidates</summary>${linearRows(r.evaluated)}</details>`;
+ }catch(e){
+   document.querySelector('#result').innerHTML=`<div class="empty">${e.message}</div>`;
+ }
+}
+function linearRows(xs){
+ return `<table><tr><th>WID</th><th>CFM/ft</th><th>Slots</th><th>Vk</th><th>NC</th><th>Δ</th><th>Status</th></tr>
+ ${xs.map(x=>`<tr><td>${x.wid_in}"</td><td>${x.cfm_per_ft}</td><td>${x.slots}</td><td>${x.vk_fpm}</td><td>${x.nc_band}</td><td>${x.cfm_per_ft_delta>=0?'+':''}${x.cfm_per_ft_delta.toFixed(1)}</td><td><span class="badge ${x.valid?'pass':'reject'}">${x.valid?'PASS':'REJECT'}</span></td></tr>`).join('')}</table>`;
+}
+function rows(xs){return `<table><tr><th>Size</th><th>CFM</th><th>Vk</th><th>NC</th><th>Neck</th><th>Status</th></tr>${xs.map(x=>`<tr><td>${x.listed_size}</td><td>${x.cfm}</td><td>${x.vk_fpm}</td><td>${x.nc_band}</td><td>${x.physical_neck_mm} mm</td><td><span class="badge ${x.valid?'pass':'reject'}">${x.valid?'PASS':'REJECT'}</span></td></tr>`).join('')}</table>`}
+function switchView(id){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===id));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{switchView(t.dataset.view);if(t.dataset.view==='engine')render()});
+document.querySelector('#useCatalog').onclick=()=>{switchView('engine');render()};
+document.querySelectorAll('input[name=sheet]').forEach(r=>r.addEventListener('change',()=>document.querySelector('#sheetBox').classList.toggle('hidden',r.value!=='yes')));
+selectionMode?.addEventListener('change',()=>{updateModeFields();render()});
+linearMode?.addEventListener('change',()=>{updateModeFields();renderLinear()});
+document.querySelector('#go').onclick=render;document.querySelector('#linearGo').onclick=renderLinear;document.querySelector('#cfm').addEventListener('keydown',e=>{if(e.key==='Enter')render()});document.querySelector('#linearAirflow').addEventListener('keydown',e=>{if(e.key==='Enter')renderLinear()});document.querySelector('#linearLength').addEventListener('keydown',e=>{if(e.key==='Enter')renderLinear()});
+updateModeFields();populateCatalogs();populateEngine();
+</script></body></html>
